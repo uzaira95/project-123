@@ -1,0 +1,60 @@
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+
+export default function HomePage() {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-white flex flex-col items-center justify-center p-6">
+      {/* Header Section */}
+      <motion.h1
+        initial={{ opacity: 0, y: -40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="text-5xl font-bold text-gray-800 text-center mb-4"
+      >
+        Welcome to <span className="text-blue-600">Your Website</span>
+      </motion.h1>
+
+      <motion.p
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, delay: 0.3 }}
+        className="text-lg text-gray-600 text-center max-w-2xl mb-8"
+      >
+        A clean and modern design to showcase your brand, engage users, and grow your business.
+      </motion.p>
+
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.6, delay: 0.6 }}
+      >
+        <Button className="px-6 py-3 text-lg rounded-2xl shadow-lg">Get Started</Button>
+      </motion.div>
+
+      {/* Features Section */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 max-w-5xl">
+        {[
+          { title: "Fast & Responsive", desc: "Optimized for all devices with smooth performance." },
+          { title: "Modern Design", desc: "Attractive and user-friendly layouts with animations." },
+          { title: "Easy to Customize", desc: "Built with clean code so you can edit easily." },
+        ].map((item, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: index * 0.2 }}
+            viewport={{ once: true }}
+          >
+            <Card className="rounded-2xl shadow-md hover:shadow-xl transition-all">
+              <CardContent className="p-6 text-center">
+                <h3 className="text-xl font-semibold mb-2 text-blue-600">{item.title}</h3>
+                <p className="text-gray-600">{item.desc}</p>
+              </CardContent>
+            </Card>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
